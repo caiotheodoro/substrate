@@ -19,7 +19,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
-    <img src="docs/assets/hero-light.svg" alt="Five slanted beds of rock in cross-section, labelled from the top: simulation, efficiency, knowledge, trust and harness. Harness is the base bed, in brown. One fault drops the right-hand block." width="880">
+    <img src="docs/assets/hero-light.svg" alt="Five slanted beds of rock in cross-section, labelled from the top: simulation, efficiency, knowledge, trust and harness. Harness is the base bed and the only one that runs the full width, with a brown seam under it." width="880">
   </picture>
 </p>
 

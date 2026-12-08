@@ -4,10 +4,11 @@
     python3 scripts/make_readme_figure.py           write both SVGs
     python3 scripts/make_readme_figure.py --check   exit 1 if the committed SVGs are stale
 
-One bar per solver: the RHAE total stored under `scores.<solver>.total` in
-`docs/validation/benchmark-agentic-tooluse-deepseek.json`. Every number in the
-figure is the literal text of that file, parsed only to place the bars. Nothing
-is typed by hand and nothing is rounded again.
+One bar per solver on a zero-to-one track: the RHAE total stored under
+`scores.<solver>.total` in `docs/validation/benchmark-agentic-tooluse-deepseek.json`.
+Every number in the figure is the literal text of that file, parsed only to
+place the bars. Nothing is typed by hand and nothing is rounded again. The
+real-model row is drawn loud and the reference solvers are held back.
 """
 from __future__ import annotations
 
@@ -19,14 +20,16 @@ ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT / "docs" / "validation" / "benchmark-agentic-tooluse-deepseek.json"
 OUT = ROOT / "docs" / "assets"
 THEMES = {
-    "light": {"ink": "#111111", "muted": "#666660"},
-    "dark": {"ink": "#fffff5", "muted": "#9a9a90"},
+    "light": {"loud": "#111111", "mass": "#ecebe0", "mid": "#b9b8ab", "muted": "#666660"},
+    "dark": {"loud": "#fffff5", "mass": "#212830", "mid": "#4d5662", "muted": "#9a9a90"},
 }
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
-W, H = 880, 292
-SIZE = 23                    # about 10 px when the README shows the figure 390 px wide
-PLOT_L, PLOT_R = 190, 750    # the score axis, zero to one
-ROW_Y, ROW_STEP, BAR_H = 122, 48, 22
+W = 880
+LABEL, NOTE = 26, 23         # the note is about 10 px when the README shows the figure 390 px wide
+LEFT, RIGHT = 20, 860        # solver names start at LEFT, values end at RIGHT
+PLOT_L, PLOT_R = 220, 744    # the score track, zero to one
+ROW_Y, ROW_STEP, BAR_H = 36, 44, 14
+NOTE_GAP, NOTE_STEP = 58, 30
 
 
 def load() -> dict:
@@ -55,33 +58,38 @@ def load() -> dict:
 def render(data: dict, theme: str) -> str:
     c = THEMES[theme]
 
-    def text(px, py, s, fill, anchor="start"):
-        return (f'<text x="{px}" y="{py}" fill="{fill}" font-size="{SIZE}" '
+    def text(px, py, s, fill, size, anchor="start"):
+        return (f'<text x="{px}" y="{py}" fill="{fill}" font-size="{size}" '
                 f'text-anchor="{anchor}">{s}</text>')
 
-    title = "RHAE total by solver"
+    def bar(y, length, fill):
+        return f'<path fill="{fill}" d="M{PLOT_L} {y - BAR_H // 2}h{length:g}v{BAR_H}h-{length:g}z"/>'
+
+    notes = [f"{data['n_tasks']} calibrated tasks of {data['n_generated']} generated, "
+             f"seed {data['seed']}"]
     if data["same_as_solve_rate"]:
-        title += " (equal to solve rate in this run)"
-    sub = (f"{data['n_tasks']} calibrated tasks of {data['n_generated']} generated, "
-           f"seed {data['seed']}")
+        notes.append("RHAE total equals solve rate for every solver in this run")
+    rows = data["rows"]
+    last = ROW_Y + ROW_STEP * (len(rows) - 1)
+    height = last + NOTE_GAP + NOTE_STEP * (len(notes) - 1) + 20
     out = [
-        (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" '
+        (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {height}" role="img" '
          f'font-family="{FONT}">'),
-        f"<title>{title}, {sub}: "
-        + "; ".join(f"{r['solver']} {r['total']}" for r in data["rows"]) + "</title>",
-        text(8, 34, title, c["ink"]),
-        text(8, 66, sub, c["muted"]),
+        "<title>RHAE total by solver. " + ". ".join(notes) + ": "
+        + "; ".join(f"{r['solver']} {r['total']}" for r in rows) + "</title>",
     ]
-    last = ROW_Y + ROW_STEP * (len(data["rows"]) - 1)
-    out.append(f'<path fill="{c["ink"]}" d="M{PLOT_L - 2} {ROW_Y - 22}h2v{last - ROW_Y + 44}h-2z"/>')
-    for i, r in enumerate(data["rows"]):
+    # the real-model row is loud; the reference solvers sit back in mid and muted
+    for i, r in enumerate(rows):
         y = ROW_Y + ROW_STEP * i
-        fill = c["ink"] if r["real_model"] else c["muted"]
+        tone = c["loud"] if r["real_model"] else c["muted"]
         length = round(float(r["total"]) * (PLOT_R - PLOT_L), 1)
-        out.append(text(8, y + 8, r["solver"], c["ink"]))
+        out.append(text(LEFT, y + 9, r["solver"], tone, LABEL))
+        out.append(bar(y, PLOT_R - PLOT_L, c["mass"]))
         if length > 0:
-            out.append(f'<path fill="{fill}" d="M{PLOT_L} {y - BAR_H // 2}h{length:g}v{BAR_H}h-{length:g}z"/>')
-        out.append(text(W - 8, y + 8, r["total"], c["ink"], "end"))
+            out.append(bar(y, length, c["loud"] if r["real_model"] else c["mid"]))
+        out.append(text(RIGHT, y + 9, r["total"], tone, LABEL, "end"))
+    for i, note in enumerate(notes):
+        out.append(text(LEFT, last + NOTE_GAP + NOTE_STEP * i, note, c["muted"], NOTE))
     out.append("</svg>")
     return "\n".join(out) + "\n"
 

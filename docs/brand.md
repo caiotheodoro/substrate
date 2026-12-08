@@ -1,16 +1,19 @@
 # Brand
 
-Strata in a road cut: five beds of ground, one per unit, tilted and broken by one fault. The base bed is the harness, the unit the other four stand on.
+Strata in a road cut: five beds of ground, one per unit, tilted. The base bed is the harness, the unit the other four stand on. The mark breaks the beds with one fault; the hero does not. Mark and hero have no build step: they are static files, edit the paths to change them. The font is not in this repository.
 
 ## Palette
 
 | Role | Light ground `#ffffff` | Dark ground `#0d1117` |
 |---|---|---|
-| Ink | `#111111` | `#fffff5` |
-| Muted | `#666660` | `#9a9a90` |
-| Earth brown (the base bed only) | `#8f5a2a` (5.73:1) | `#b98248` (5.72:1) |
+| Loud: labels, the mark's upper beds, the figure's real-model row | `#111111` | `#fffff5` |
+| Mass: the hero's four upper beds, the figure's tracks | `#ecebe0` | `#212830` |
+| Mass, second step: the hero's base bed | `#d9d8cb` | `#2f3742` |
+| Mid: the figure's reference bars | `#b9b8ab` | `#4d5662` |
+| Muted: secondary labels and notes | `#666660` | `#9a9a90` |
+| Earth brown: the harness only | `#8f5a2a` (5.73:1) | `#b98248` (5.72:1) |
 
-Flat fills only. Brown marks the harness bed in the mark and the hero and appears nowhere else; the figure is ink and muted.
+Flat fills only and no background rectangle. Brown is the base bed in the mark and one seam under the base bed in the hero. The figure carries no brown.
 
 ## Mark
 
@@ -23,17 +26,15 @@ Flat fills only. Brown marks the harness bed in the mark and the hero and appear
 
 ## Hero
 
-`docs/assets/hero-light.svg`, `hero-dark.svg`, 900 wide. The same construction drawn as a wide cross-section: beds 34, 44, 34, 52 and 64 thick with 8 between them, slope 0.062, fault gap 11, right block 47 lower.
+`docs/assets/hero-light.svg`, `hero-dark.svg`, `viewBox="0 0 880 292"`. The same beds as an outcrop: five beds 42 thick with 5 of ground between them, slope 0.062, one left edge 20 in from the canvas.
 
-- Left of the fault the beds are ink and carry the unit names, lowercase Satoshi Medium outlined to paths at 26 px, knocked out in the ground colour and turned to the dip.
 - From the top: simulation, efficiency, knowledge, trust, harness. That is build order with the oldest bed at the base (`INDEX.md`, "Build order").
-- Right of the fault the four upper beds are muted and unlabelled. The brown bed stays brown on both sides, so the eye can follow the offset.
-
-Mark and hero have no build step. They are static files; edit the paths to change them. The font is not in this repository.
+- One straight hillside cuts the four upper beds. The base bed alone runs the full width and ends on the mark's fault lean. Length is drawing, not data. The hero has no fault: nothing in the repository is offset, so the break stays in the mark as a signature.
+- The upper beds are mass, the base bed is the second mass step, and one brown seam 5 thick lies under it. Unit names are lowercase Satoshi Medium outlined to paths at 28 px, loud, turned to the dip, all starting 24 in from the left edge. In the dark file the seam is 4.5 and the names are weight 460 against 500, because light strokes read heavier on dark.
 
 ## Figure
 
-`docs/assets/fig-solvers-*.svg` is drawn from `docs/validation/benchmark-agentic-tooluse-deepseek.json`. Every number in it is the literal text of that file:
+`docs/assets/fig-solvers-*.svg` is drawn from `docs/validation/benchmark-agentic-tooluse-deepseek.json`. Every number in it is the literal text of that file. The real-model row is loud; the reference solvers are mid and muted.
 
     python3 scripts/make_readme_figure.py            # write both themes
     python3 scripts/make_readme_figure.py --check    # fail if they are stale
