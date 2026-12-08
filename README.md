@@ -19,7 +19,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
-    <img src="docs/assets/hero-light.svg" alt="Five slanted beds of rock in cross-section, stacked and touching, each with a thin line along its top edge and its name inside at the left. From the top: simulation, efficiency, knowledge, trust and harness. The four upper beds are the same length and end on one cut face. Harness, the base bed, runs on past them as a shelf, with one brown seam under it." width="880">
+    <img src="docs/assets/hero-light.svg" alt="Five slanted beds of rock in cross-section, stacked and touching. The four upper beds are the same length and end on one cut face, with their names just past it: simulation, efficiency, knowledge and trust. The base bed, darker and longer, runs on beneath the names as a shelf, with one brown seam under it." width="880">
   </picture>
 </p>
 
