@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 292" role="img" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>RHAE total by solver (equal to solve rate in this run), 62 calibrated tasks of 75 generated, seed 7: random 0.0; greedy 0.2581; llm-deepseek 0.9516; perfect 1.0</title>
+<text x="8" y="34" fill="#fffff5" font-size="23" text-anchor="start">RHAE total by solver (equal to solve rate in this run)</text>
+<text x="8" y="66" fill="#9a9a90" font-size="23" text-anchor="start">62 calibrated tasks of 75 generated, seed 7</text>
+<path fill="#fffff5" d="M188 100h2v188h-2z"/>
+<text x="8" y="130" fill="#fffff5" font-size="23" text-anchor="start">random</text>
+<text x="872" y="130" fill="#fffff5" font-size="23" text-anchor="end">0.0</text>
+<text x="8" y="178" fill="#fffff5" font-size="23" text-anchor="start">greedy</text>
+<path fill="#9a9a90" d="M190 159h144.5v22h-144.5z"/>
+<text x="872" y="178" fill="#fffff5" font-size="23" text-anchor="end">0.2581</text>
+<text x="8" y="226" fill="#fffff5" font-size="23" text-anchor="start">llm-deepseek</text>
+<path fill="#fffff5" d="M190 207h532.9v22h-532.9z"/>
+<text x="872" y="226" fill="#fffff5" font-size="23" text-anchor="end">0.9516</text>
+<text x="8" y="274" fill="#fffff5" font-size="23" text-anchor="start">perfect</text>
+<path fill="#9a9a90" d="M190 255h560v22h-560z"/>
+<text x="872" y="274" fill="#fffff5" font-size="23" text-anchor="end">1.0</text>
+</svg>

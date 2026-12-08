@@ -1,4 +1,29 @@
-# substrate
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/mark-dark.svg">
+    <img src="docs/assets/mark-light.svg" alt="" width="67" height="72" align="absmiddle">
+  </picture>
+  &nbsp;substrate
+</h1>
+
+<p align="center"><strong>Five benchmarkable research units around one conviction: agents fail when a wrong decision ships undetected.</strong></p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-666660?style=flat-square&amp;labelColor=111111" alt="License: Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/node-24-666660?style=flat-square&amp;labelColor=111111" alt="Node 24">
+  <img src="https://img.shields.io/badge/pnpm-10-666660?style=flat-square&amp;labelColor=111111" alt="pnpm 10">
+</p>
+
+<p align="center"><a href="#run-the-tests"><strong>Run the tests</strong></a> · <a href="#units">Units</a> · <a href="#research-the-calibrated-evaluation-foundry">Foundry results</a> · <a href="#validate-a-claim">Validate a claim</a> · <a href="#limits">Limits</a></p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
+    <img src="docs/assets/hero-light.svg" alt="Five slanted beds of rock in cross-section, labelled from the top: simulation, efficiency, knowledge, trust and harness. Harness is the base bed, in brown. One fault drops the right-hand block." width="880">
+  </picture>
+</p>
+
+<p align="center"><sub>The beds sit in build order, oldest at the base (<a href="INDEX.md"><code>INDEX.md</code></a>): the harness went down first and the other four units stand on it.</sub></p>
 
 A monorepo of five agent-systems research units. Each unit is a reference
 implementation plus its benchmark harness, built so the claims behind it can
@@ -54,6 +79,24 @@ difficulty → stratify splits → score solvers → monitor contamination — p
 six parameter studies (S1–S6) that vary the pipeline's own knobs and measure
 what breaks. All of it is deterministic, offline, and byte-reproducible by
 construction.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/fig-solvers-dark.svg">
+    <img src="docs/assets/fig-solvers-light.svg" alt="Bar chart of RHAE total per solver on the audited real-model run: random, greedy, llm-deepseek and perfect, each bar labelled with the value stored in the run file." width="880">
+  </picture>
+</p>
+
+<p align="center"><sub>RHAE total (action efficiency against a human baseline) per solver on the audited real-model run, read from <a href="docs/validation/benchmark-agentic-tooluse-deepseek.json"><code>docs/validation/benchmark-agentic-tooluse-deepseek.json</code></a>. One model, one seed, and the human baseline is simulated. Redraw with <code>python3 scripts/make_readme_figure.py</code>.</sub></p>
+
+> [!NOTE]
+> The table below was written before the adversarial audit of the Foundry
+> ([PR #5](https://github.com/caiotheodoro/substrate/pull/5)) and has not been
+> updated since. The audit reversed the S1 and S3 findings and changed the S2,
+> S6 and bench numbers. The corrected ledger, with old and new numbers side by
+> side, is in [`docs/HANDOFF.md`](docs/HANDOFF.md) and
+> [`docs/blog-eval-foundry.md`](docs/blog-eval-foundry.md). The figure above is
+> drawn from the audited run.
 
 **What it found**, with real numbers, not simulated ones where a real model
 was available:
@@ -133,6 +176,24 @@ The Foundry writes its own evidence to `docs/validation/studies/`
 (`s1-*.json` through `s6-judge-ladder.json`) and `docs/validation/`
 (`benchmark-*.json`, `s4b-real-surrogate.json`) — see the table above.
 
+## Limits
+
+What the Foundry has not measured, from the limits recorded in
+[`docs/HANDOFF.md`](docs/HANDOFF.md):
+
+- The human oracle is simulated for the main benchmark run. The queue for
+  real reviewers is built and holds no live human data.
+- One real model has been run, DeepSeek. No open-weight comparison exists.
+- The real-model run is small, and its split-predictability check falls
+  below the pipeline's own acceptance bar.
+- The task domain is narrow: tool use over a mock registry. Whether the
+  method transfers to harder domains is not measured.
+- The leak probe has a clean reading on a model that never saw the tasks.
+  Detection on a model that has seen them is untested.
+- The S6 judge study calls a live API and is not byte-reproducible.
+- The audit found defects in a pipeline that had already been reviewed once.
+  A second, independent audit has not been run.
+
 ## Conventions
 
 - Versioning: `v1` = operable loop (built), `v2` = listed, not built.
@@ -143,3 +204,7 @@ The Foundry writes its own evidence to `docs/validation/studies/`
   against it is not done.
 
 See `docs/PLAN.md` for the contracts, port map, and build history.
+
+## License
+
+Apache-2.0. See [`LICENSE`](LICENSE).
