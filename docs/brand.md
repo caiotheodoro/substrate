@@ -6,9 +6,9 @@ Strata in a road cut: five beds of ground, one per unit, tilted. The base bed is
 
 | Role | Light ground `#ffffff` | Dark ground `#0d1117` |
 |---|---|---|
-| Loud: labels, the mark's upper beds, the figure's real-model row | `#111111` | `#fffff5` |
-| Mass: the hero's four upper beds, the figure's tracks | `#ecebe0` | `#212830` |
-| Mass, second step: the hero's base bed | `#d9d8cb` | `#2f3742` |
+| Loud: labels, the hero's bed lines, the mark's upper beds, the figure's real-model row | `#111111` | `#fffff5` |
+| Mass: the hero's efficiency and trust beds, the figure's tracks | `#ecebe0` | `#212830` |
+| Mass, second step: the hero's simulation, knowledge and harness beds | `#d9d8cb` | `#2f3742` |
 | Mid: the figure's reference bars | `#b9b8ab` | `#4d5662` |
 | Muted: secondary labels and notes | `#666660` | `#9a9a90` |
 | Earth brown: the harness only | `#8f5a2a` (5.73:1) | `#b98248` (5.72:1) |
@@ -26,11 +26,11 @@ Flat fills only and no background rectangle. Brown is the base bed in the mark a
 
 ## Hero
 
-`docs/assets/hero-light.svg`, `hero-dark.svg`, `viewBox="0 0 880 292"`. The same beds as an outcrop: five beds 42 thick with 5 of ground between them, slope 0.062, one left edge 20 in from the canvas.
+`docs/assets/hero-light.svg`, `hero-dark.svg`, `viewBox="0 0 880 307"`. The same beds as an outcrop: five beds 43 thick, each lying directly on the one below, slope 0.06, one left edge 24 in from the canvas.
 
 - From the top: simulation, efficiency, knowledge, trust, harness. That is build order with the oldest bed at the base (`INDEX.md`, "Build order").
-- One straight hillside cuts the four upper beds. The base bed alone runs the full width and ends on the mark's fault lean. Length is drawing, not data. The hero has no fault: nothing in the repository is offset, so the break stays in the mark as a signature.
-- The upper beds are mass, the base bed is the second mass step, and one brown seam 5 thick lies under it. Unit names are lowercase Satoshi Medium outlined to paths at 28 px, loud, turned to the dip, all starting 24 in from the left edge. In the dark file the seam is 4.5 and the names are weight 460 against 500, because light strokes read heavier on dark.
+- The four upper beds are the same length and end on one cut face, which takes the mark's fault lean. `INDEX.md` has the four designed to be built in parallel once the harness is down, so length does not rank them. The base bed runs on past the face as a shelf: it is the one the other four stand on. The hero has no fault: nothing in the repository is offset, so the break stays in the mark as a signature.
+- Adjacent beds alternate the two mass steps, so each reads as its own layer on both grounds. A loud line 2 thick runs along every bed's top edge and down the cut face. One brown seam 5 thick lies under the base bed and nowhere else. Unit names are lowercase Satoshi Medium outlined to paths at 30 px, loud, turned to the dip, all starting 24 in from the left edge. In the dark file the lines are 1.8, the seam is 4.5 and the names are weight 460 against 500, because light strokes read heavier on dark.
 
 ## Figure
 
